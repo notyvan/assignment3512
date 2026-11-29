@@ -1,5 +1,8 @@
 //Single Product Page
 
+
+//Rating stars functionality
+
 export function makeStars(rating) {
     const full = Math.round(rating);
     let stars = "";
@@ -23,8 +26,9 @@ export function renderBreadcrumb(product) {
 }
 
 
-// Tabs: Specifications and Reviews 
+/*Tabs: Specifications and Reviews*/
 
+//FIlls the Specifications tab: weight, dimensions, warranty, shipping, return policy
 export function renderSpecs(product) {
     const panel = document.querySelector("#product-specs");
     panel.innerHTML = "";
@@ -40,6 +44,8 @@ export function renderSpecs(product) {
 
     const table = document.createElement("table");
     table.classList.add("spec-table");
+
+    //Builds a table row for each specification
 
     for (const spec of specs) {
         const row = document.createElement("tr");

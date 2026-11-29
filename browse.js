@@ -1,5 +1,6 @@
 // Browse View
 
+//Sets up the event listener for the filter accordions
 export function setUpFilterAccordions(){
     const panel = document.querySelector(".browse-filters");
 

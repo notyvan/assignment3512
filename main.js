@@ -21,6 +21,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     let currentProduct = null;
 
+
+/*Cart functionality*/
+
+    //Cart pricing rules 
+    const TAX_RATE = 0.05;
+    const FREE_SHIPPING = 500;
+    const SHIPPING_COSTS = {
+        standard: {canada: 10, us: 15, intl: 20},
+        express: {canada: 25, us: 25, intl: 30},
+        priority: {canada: 35, us: 50, intl: 50}
+    };
+
+
+    //Save the cart to localStorage every time it changes (add, remove, checkout)
     function updateCartCount() {
         // Save the cart every time it changes (add, remove, checkout)
         localStorage.setItem("cart", JSON.stringify(cart));
@@ -32,7 +46,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         $("#cart-count").textContent = total;
         renderCart();
     }
-
+    
+    //Add to cart functionality with quantity limit and stock check
     function addToCart(product, quantity) {
         const existing = cart.find(item => item.product.id === product.id)
         const inCart = existing ? existing.quantity : 0;
@@ -54,18 +69,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         return true;
     }
 
-    const TAX_RATE = 0.05;
-    const FREE_SHIPPING = 500;
-    const SHIPPING_COSTS = {
-        standard: {canada: 10, us: 15, intl: 20},
-        express: {canada: 25, us: 25, intl: 30},
-        priority: {canada: 35, us: 50, intl: 50}
-    };
+    //Format the money to 2 decimal places
 
     function formatMoney(amount) {
         return `$${amount.toFixed(2)}`
     }
 
+    //Builds a table row for each item in the cart
     function createCartRow(item) {
         const row = _("tr");
 
@@ -110,12 +120,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         return row
     }
 
+    //Calculates the shipping cost based on the item price, shipping method, and destination
+
     function getShippingCost(item, method, destination) {
         if (item > FREE_SHIPPING) {
             return 0;
         }
         return SHIPPING_COSTS[method][destination];
     }
+
+    //Draws the cart table and updates the totals and when the cart is empty,shows the empty cart message
 
     function renderCart() {
         const tbody = $("#cart-items");
@@ -155,10 +169,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         $("#cart-total").textContent = formatMoney(total);
     }
 
-
+    //Recalculate the totals when the shipping method or destination changes
     $("#cart-shipping-method").addEventListener("change", renderCart);
     $("#cart-destination").addEventListener("change", renderCart);
-
+ 
+    //Checkout functionality
     $("#cart-checkout").addEventListener("click", () => {
         cart.length = 0;
         $("#cart-shipping-method").value = "standard";
@@ -182,11 +197,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
 
-
+/* View functionality*/
 
     // nav link and view swtiching
     const views = $$(".view");
     const navLinks = $$(".navbar a[data-view]");
+
+    //Shows the view and updates the cart totals
     function showView(name) {
         for (let v of views) {
             v.classList.add("hidden");
@@ -198,7 +215,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-  
+    //Event listener for the navigation links
     for (let n of navLinks) {
         n.addEventListener("click", (e) => {
             e.preventDefault();
@@ -207,9 +224,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
    
 
+/*Single Product view functionality*/
 
-
-
+    //Shows the single product view and updates the product details
     function showProduct(product) {
         currentProduct = product;
         $("#product-image").src = product.images[0];
@@ -221,14 +238,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         $("#product-description").textContent = product.description;
         $("#product-qty").value = 1;
 
-        // In stock or not (requirement)
+        // In stock or not 
         if (product.stock > 0) {
             $("#product-stock").textContent = `In stock (${product.stock} available)`;
         } else {
             $("#product-stock").textContent = "Out of stock";
         }
 
-        // Tags as pills: clear the old product's tags first
+        // clear the old product's tags first
         const tagsBox = $("#product-tags");
         tagsBox.innerHTML = "";
         for (let tag of product.tags) {
@@ -246,10 +263,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
   
-
+/*Browse view functionality*/
    
-
-    //  Browse view functionality
     const productsContainer = $('#product-container');
 
     //Draws the Browse grid using the sort and current filters.
@@ -270,7 +285,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     }
 
+/*Home view functionality*/
 
+    //Renders the home view and updates the featured products
     function renderHome() {
         if (products.length === 0) return;
 
@@ -297,6 +314,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     $("#home-shop").addEventListener("click", () => showView("browse"));
    
+    /*Product Card functionality*/
 
     // Function to create product container with
     // Structure: Image, Name, Price, Add to cart
@@ -367,7 +385,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     
 }
 
-        // Browse filters (browse.js)
+
         setUpFilterAccordions();
         buildCategoryFilters(products);
         setUpBrowseFilters(renderBrowse);

@@ -1,0 +1,148 @@
+#browse > .header {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    text-align: center;   
+}
+
+.browse-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.browse-filters,
+.browse-results {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    border-radius: 12px;
+}
+/* Sort on the right */
+.browse-sort {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.browse-sort select {
+    padding: 4px 8px;
+    border: 1px solid #bbb;
+    background: #fff;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* "Results  ✕ Clear All" centered */
+.browse-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 20px;
+}
+
+.browse-heading h2 {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+#browse-clear {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border: 1px solid #999;
+    background: #fff;
+    cursor: pointer;
+}
+
+#browse-clear:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.browse-filters h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+/* Group title on the left, blue arrow on the right */
+.filter-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+.filter-toggle::after {
+    content: "▼";
+    color: var(--accent);
+    font-size: 0.8rem;
+}
+
+/* Arrow points right when the group is closed */
+.filter-toggle:has(+ .filter-body.hidden)::after {
+    content: "▶";
+}
+
+/* Each option on its own line, indented */
+.filter-body,
+#browse-ratings {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 0 0 12px;
+}
+
+.filter-body label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+/* Inputs */
+.filter-body input[type="text"],
+.filter-body input[type="number"] {
+    border: 1px solid #bbb;
+    background: #fff;
+    padding: 4px 6px;
+}
+
+.filter-body input[type="text"] {
+    width: 100%;
+}
+
+.filter-body input[type="number"] {
+    width: 70px;
+}
+
+/* Blue stars */
+#browse-ratings label {
+    color: var(--gold);
+    font-size: 1.1rem;
+}
+
+/* Selected filters in bold (requirement) */
+.filter-body label:has(input:checked) {
+    font-weight: 700;
+    color: #222;
+}
+
+#browse-ratings {
+    padding: 0;
+    gap: 4px;
+}

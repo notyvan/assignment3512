@@ -9,13 +9,6 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
 const _ = (createElement) => document.createElement(createElement);
 
-
-
-
-
-
-
-
 document.addEventListener('DOMContentLoaded', async () => {
     // Load products once (localStorage, or fetch the first time)
     const products = await getProducts();
@@ -276,6 +269,33 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
     }
+
+
+    function renderHome() {
+        if (products.length === 0) return;
+
+        const sorted = products.slice();
+        sorted.sort((a,b) => b.rating - a.rating);
+
+        const featured = [];
+        for (let i = 0; i < 6; i++) {
+            featured.push(sorted[i]);
+        }
+
+        $("#home-hero-image").src = featured[0].thumbnail;
+        $("#home-hero-image").alt = featured[0].title;
+        $("#home-hero-image").addEventListener("click", () => {
+            showProduct(featured[0]);
+        });
+
+        const box = $("#home-featured");
+        box.textContent = "";
+        for (let i of featured) {
+            box.appendChild(createProductElement(i));
+        }
+    }
+
+    $("#home-shop").addEventListener("click", () => showView("browse"));
    
 
     // Function to create product container with
@@ -352,7 +372,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         buildCategoryFilters(products);
         setUpBrowseFilters(renderBrowse);
         renderBrowse();
-
+        renderHome();
         setUpProductTabs();
         updateCartCount();
         setUpAboutDialog();

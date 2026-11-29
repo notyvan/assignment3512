@@ -282,7 +282,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             featured.push(sorted[i]);
         }
 
-        $("#home-hero-image").src = featured[0].thumbnail;
+        $("#home-hero-image").src = featured[0].images[0];
         $("#home-hero-image").alt = featured[0].title;
         $("#home-hero-image").addEventListener("click", () => {
             showProduct(featured[0]);

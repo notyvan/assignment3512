@@ -1,0 +1,21 @@
+/* Reset Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+/* To hide views */
+.hidden { display: none !important;}
+
+body {
+    /* font stuff idk yet */
+    background: var(--bg);
+    color: #222;
+}
+
+main {
+    width: 95%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
